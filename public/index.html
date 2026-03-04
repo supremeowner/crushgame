@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Loonx Gifts</title>
+<link rel="stylesheet" href="style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="logo">Loonx Gifts</div>
+  <div class="spinner"></div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+  <!-- HEADER -->
+  <header>
+    <div class="mode-switch">
+      <button id="demoBtn" class="active">Demo</button>
+      <button id="realBtn">Real</button>
+    </div>
+    <div class="balance-display">
+      <span id="balance">1000.00</span> TON
+    </div>
+  </header>
+
+  <!-- SCREENS -->
+  <main>
+
+    <!-- GAMES -->
+    <section id="gamesScreen" class="screen active">
+      <div class="card" onclick="openCrash()">🚀 Crash</div>
+      <div class="card" onclick="openMines()">💣 Mines</div>
+      <div class="card disabled" onclick="notifyDev()">Разработка</div>
+      <div class="card disabled" onclick="notifyDev()">Разработка</div>
+    </section>
+
+    <!-- CRASH -->
+    <section id="crashScreen" class="screen">
+      <div class="multiplier">1.00x</div>
+      <div class="status">Ожидание</div>
+
+      <div class="bet-panel">
+        <input type="number" placeholder="Сумма ставки">
+        <div class="quick-bets">
+          <button>0.1</button>
+          <button>0.5</button>
+          <button>1</button>
+          <button>2</button>
+          <button>5</button>
+          <button>MAX</button>
+        </div>
+        <input type="number" placeholder="Автокэшаут">
+        <button class="main-btn">Поставить TON</button>
+      </div>
+    </section>
+
+    <!-- MINES -->
+    <section id="minesScreen" class="screen">
+      <div class="mines-grid"></div>
+      <div class="bet-panel">
+        <input type="number" placeholder="Сумма ставки">
+        <button class="main-btn">Играть</button>
+      </div>
+    </section>
+
+    <!-- WALLET -->
+    <section id="walletScreen" class="screen">
+      <div class="wallet-balance">1000.00 TON</div>
+      <div class="wallet-stats">
+        <div>Депозиты: 0</div>
+        <div>Выиграно: 0</div>
+        <div>Профит: 0</div>
+      </div>
+      <button class="main-btn">Пополнить через TON Connect</button>
+      <div class="empty-text">Нет транзакций</div>
+    </section>
+
+    <!-- WITHDRAW -->
+    <section id="withdrawScreen" class="screen">
+      <div class="wallet-balance">Доступно: 0 TON</div>
+      <input type="number" placeholder="Сумма вывода">
+      <button class="main-btn disabled">Вывести</button>
+      <div class="dev-text">Вывод временно недоступен</div>
+    </section>
+
+    <!-- PROMO -->
+    <section id="promoScreen" class="screen">
+      <input type="text" placeholder="Введите промокод">
+      <button class="main-btn">Активировать</button>
+      <div class="info-box">
+        Промокоды дают бонусный баланс. Один код можно использовать один раз.
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profileScreen" class="screen">
+      <div class="avatar"></div>
+      <div class="username">Username</div>
+      <div class="profile-stats">
+        <div>Всего ставок: 0</div>
+        <div>Выиграно: 0</div>
+        <div>Проиграно: 0</div>
+        <div>Профит: 0</div>
+      </div>
+      <div class="empty-text">Пока нет истории</div>
+    </section>
+
+  </main>
+
+  <!-- NAV -->
+  <nav>
+    <button onclick="openScreen('gamesScreen')" class="nav-btn active">🎮</button>
+    <button onclick="openScreen('walletScreen')" class="nav-btn">👛</button>
+    <button onclick="openScreen('withdrawScreen')" class="nav-btn">⬇</button>
+    <button onclick="openScreen('promoScreen')" class="nav-btn">🎁</button>
+    <button onclick="openScreen('profileScreen')" class="nav-btn">👤</button>
+  </nav>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
